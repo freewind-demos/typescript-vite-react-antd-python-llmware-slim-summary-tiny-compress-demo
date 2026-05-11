@@ -1,0 +1,21 @@
+{
+  "title": "SLIM Summary Tiny 要点压缩 Demo",
+  "subtitle": "本地 transformers 因果模型。偏 point list，总结信息颗粒更碎。",
+  "apiPort": 39417,
+  "webPort": 46417,
+  "adapter": "hf_causal_lm",
+  "modelId": "llmware/slim-summary-tiny",
+  "summaryStyle": "bullet_list",
+  "requiresUpstream": false,
+  "defaultUpstreamBaseUrl": "",
+  "defaultUpstreamModel": "",
+  "systemPrompt": "你是对话压缩器。保留任务目标、用户偏好、约束、待办、未决问题。删除寒暄、重复、跑题内容。",
+  "userPromptTemplate": "请把下面的对话压成 Python list，每一项都是一个独立要点，优先保留任务、约束、待办、偏好。\n\n对话：\n{dialogue}",
+  "sampleDialogue": "用户：我想做一个本地聊天记录压缩工具，最好不依赖 GPU。\n助手：Mac mini 如果是 Apple Silicon，可以优先试小模型做摘要，不必追求完整对话能力。\n用户：我希望输出能保留偏好、约束、待办。\n助手：那就把压缩结果固定成 summary + constraints + todo 的结构。\n用户：先做网页 demo，让我输入对话就能看压缩结果。",
+  "samplePreviousMemory": "",
+  "notes": [
+    "首次运行会下载 Hugging Face 模型。",
+    "这个模型原始擅长 point list，总结颗粒较碎。",
+    "首次下载体积比 T5 small 更大。"
+  ]
+}
